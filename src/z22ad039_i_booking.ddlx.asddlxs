@@ -1,0 +1,63 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Taxi Booking', 
+                typeNamePlural: 'Taxi Bookings', 
+                title: { type: #STANDARD, value: 'BookingUuid' } }
+}
+annotate view Z22AD039_I_BOOKING with
+{
+  @UI.facet: [
+    { id:            'Booking',
+      purpose:       #STANDARD,
+      type:          #IDENTIFICATION_REFERENCE,
+      label:         'Booking Details',
+      position:      10 }
+  ]
+
+  @EndUserText.label: 'Booking ID'
+  @UI: { lineItem:       [ { position: 10 } ],
+         identification: [ { position: 10 } ] }
+  BookingUuid;
+
+  @EndUserText.label: 'Customer Name'
+  @UI: { lineItem:       [ { position: 20 } ],
+         identification: [ { position: 20 } ] }
+  CustomerName;
+
+  @EndUserText.label: 'Pickup Location'
+  @UI: { lineItem:       [ { position: 30 } ],
+         identification: [ { position: 30 } ] }
+  PickupLocation;
+
+  @EndUserText.label: 'Drop Location'
+  @UI: { lineItem:       [ { position: 40 } ],
+         identification: [ { position: 40 } ] }
+  DropLocation;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem:       [ { position: 50 },
+                           { type: #FOR_ACTION, dataAction: 'assignDriver', label: 'Assign Driver' },
+                           { type: #FOR_ACTION, dataAction: 'startTrip',    label: 'Start Trip' },
+                           { type: #FOR_ACTION, dataAction: 'completeTrip', label: 'Complete Trip' } ],
+         identification: [ { position: 50 },
+                           { type: #FOR_ACTION, dataAction: 'assignDriver', label: 'Assign Driver' },
+                           { type: #FOR_ACTION, dataAction: 'startTrip',    label: 'Start Trip' },
+                           { type: #FOR_ACTION, dataAction: 'completeTrip', label: 'Complete Trip' } ],
+         selectionField: [ { position: 50 } ] }
+  Status;
+
+  @EndUserText.label: 'Driver ID'
+  @UI: { lineItem:       [ { position: 60 } ],
+         identification: [ { position: 60 } ] }
+  DriverId;
+
+  @EndUserText.label: 'Booking Date'
+  @UI: { lineItem:       [ { position: 70 } ],
+         identification: [ { position: 70 } ] }
+  BookingDate;
+
+  @EndUserText.label: 'Fare Amount'
+  @UI: { lineItem:       [ { position: 80 } ],
+         identification: [ { position: 80 } ] }
+  FareAmount;
+}

@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Driver', 
+                typeNamePlural: 'Drivers', 
+                title: { type: #STANDARD, value: 'DriverId' } }
+}
+annotate view Z22AD039_I_DRIVER with
+{
+  @UI.facet: [
+    { id:            'Driver',
+      purpose:       #STANDARD,
+      type:          #IDENTIFICATION_REFERENCE,
+      label:         'Driver Details',
+      position:      10 }
+  ]
+
+  @EndUserText.label: 'Driver ID'
+  @UI: { lineItem:       [ { position: 10 } ],
+         identification: [ { position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  DriverId;
+
+  @EndUserText.label: 'Driver Name'
+  @UI: { lineItem:       [ { position: 20 } ],
+         identification: [ { position: 20 } ],
+         selectionField: [ { position: 20 } ] }
+  DriverName;
+
+  @EndUserText.label: 'Phone Number'
+  @UI: { lineItem:       [ { position: 30 } ],
+         identification: [ { position: 30 } ] }
+  PhoneNumber;
+
+  @EndUserText.label: 'Vehicle Number'
+  @UI: { lineItem:       [ { position: 40 } ],
+         identification: [ { position: 40 } ] }
+  VehicleNumber;
+
+  @EndUserText.label: 'Availability'
+  @UI: { lineItem:       [ { position: 50 } ],
+         identification: [ { position: 50 } ] }
+  AvailabilityStatus;
+}

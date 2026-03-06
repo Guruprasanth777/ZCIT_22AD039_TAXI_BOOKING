@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Taxi Booking'
+define service Z22AD039_UI_TAXI_BOOKING {
+  expose Z22AD039_I_BOOKING as Booking;
+  expose Z22AD039_I_DRIVER  as Driver;
+}

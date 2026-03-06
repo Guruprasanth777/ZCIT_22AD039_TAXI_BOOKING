@@ -1,0 +1,42 @@
+managed implementation in class zbp_22ad039_i_booking unique;
+strict ( 2 );
+
+define behavior for Z22AD039_I_BOOKING alias Booking
+persistent table z22ad039_bo_ok
+lock master
+authorization master ( instance )
+etag master LocalLastChanged
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly, numbering : managed ) BookingUuid;
+  field ( readonly ) Status, CreatedAt, CreatedBy, LastChangedAt, LastChangedBy, LocalLastChanged;
+
+  // Simplified Actions: No parameters required
+  action ( features : instance ) assignDriver result [1] $self;
+  action ( features : instance ) startTrip result [1] $self;
+  action ( features : instance ) completeTrip result [1] $self;
+
+  // Determination to set default status to 'Booked'
+  determination setInitialStatus on modify { create; }
+
+  mapping for z22ad039_bo_ok
+  {
+    BookingUuid = booking_uuid;
+    CustomerName = customer_name;
+    PickupLocation = pickup_location;
+    DropLocation = drop_location;
+    DriverId = driver_id;
+    VehicleNumber = vehicle_number;
+    Status = status;
+    BookingDate = booking_date;
+    FareAmount = fare_amount;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChanged = local_last_changed;
+  }
+}
